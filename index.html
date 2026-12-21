@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى بهجة ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #160c18;
+      --bg-2: #2b1329;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff7fb;
+      --muted: #f1cfe0;
+      --accent: #ff5d8f;
+      --accent-2: #ff9ebb;
+      --glow: rgba(255, 93, 143, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #4a1936 0%, var(--bg-2) 45%, var(--bg-1) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* قلوب متحركة في الخلفية */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 138, 178, 0.22);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 40px var(--glow);
+      position: relative;
+      z-index: 1;
+      animation: cardEnter 0.55s ease both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 93, 143, 0.16);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      color: var(--accent-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .step-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-size: 1.55rem;
+      line-height: 1.5;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 15px 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 93, 143, 0.2);
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 93, 143, 0.22);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .fade-box {
+      animation: fadeSlide 0.35s ease both;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* صفحة الرسالة النهائية */
+    .message-card {
+      text-align: center;
+    }
+
+    .recipient {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--accent-2), #ffd6e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 24px 20px;
+      font-size: 1.08rem;
+      line-height: 2;
+      color: var(--text);
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .answers-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(90deg, var(--accent), #ff85ad);
+      color: #fff;
+      box-shadow: 0 10px 25px var(--glow);
+    }
+
+    .action-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .copied-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #ffd1e2;
+      min-height: 22px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- قسم الأسئلة -->
+    <section id="quizSection">
+      <div class="badge">✨ هدية صغيرة لـ بهجة</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="step-label" id="stepLabel">السؤال 1 من 3</div>
+      <h1 id="questionText"></h1>
+      <div class="options" id="optionsBox"></div>
+    </section>
+
+    <!-- صفحة الرسالة -->
+    <section id="messageSection" class="message-card hidden fade-box">
+      <div class="badge">💌 فُتحت الرسالة</div>
+      <div class="recipient">بهجة ❤️</div>
+      <div class="letter" id="letterText"></div>
+      <div class="answers-summary" id="answersSummary"></div>
+      <div class="actions">
+        <button class="action-btn primary" id="copyBtn" type="button">نسخ الرسالة</button>
+        <button class="action-btn secondary" id="restartBtn" type="button">إعادة الأسئلة</button>
+      </div>
+      <div class="copied-note" id="copiedNote"></div>
+    </section>
+  </main>
+
+  <script>
+    // عدّل هذه الأسئلة والرسالة حسب ذوقك
+    const QUESTIONS = [
+      {
+        question: "لو كان يومك اليوم كوب قهوة، كيف تحبي يكون؟",
+        options: [
+          { label: "دافئ وهادئ مثل ضحكتك ☕", tag: "دفء وهدوء" },
+          { label: "حلو ومليان مفاجآت 🍓", tag: "مليان مفاجآت" },
+          { label: "سريع ومليان طاقة ✨", tag: "طاقة وبهجة" }
+        ]
+      },
+      {
+        question: "أكثر شيء يغيّر مزاجك للأجمل فوراً؟",
+        options: [
+          { label: "كلمة صادقة من القلب 🤍", tag: "كلمة صادقة" },
+          { label: "أغنية حلوة على الطريق 🎶", tag: "أغنية حلوة" },
+          { label: "لحظة عفوية ما كانت بالحسبان 🌸", tag: "لحظة عفوية" }
+        ]
+      },
+      {
+        question: "جاهزة تفتحي الصفحة اللي انكتبت عشانك؟",
+        options: [
+          { label: "أكيد، يلا نشوفها 💖", tag: "بكل حب" },
+          { label: "بشغف كبير ✨", tag: "بشغف" }
+        ]
+      }
+    ];
+
+    const FINAL_MESSAGE = `يا بهجة،
+اسمك لحاله يشبه الفرح، ووجودك يعطي للأيام العادية معنى أجمل بكثير مما نتخيل.
+حبيت أعمل لك هذي الصفحة الصغيرة كتذكار بسيط يقول لك: شكرًا لأنك أنتِ، ولأن طلتك تترك أثرًا لطيفًا لا يُنسى.
+أتمنى لك أيامًا تشبه قلبك، مليانة راحة، وضحكات ما تنقطع، وأشياء حلوة تستاهلينها وأكثر.`;
+
+    const quizSection = document.getElementById("quizSection");
+    const messageSection = document.getElementById("messageSection");
+    const progressBar = document.getElementById("progressBar");
+    const stepLabel = document.getElementById("stepLabel");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const letterText = document.getElementById("letterText");
+    const answersSummary = document.getElementById("answersSummary");
+    const copyBtn = document.getElementById("copyBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const copiedNote = document.getElementById("copiedNote");
+
+    let currentIndex = 0;
+    const pickedAnswers = [];
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      stepLabel.textContent = `السؤال ${currentIndex + 1} من ${QUESTIONS.length}`;
+      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      questionText.classList.remove("fade-box");
+      optionsBox.classList.remove("fade-box");
+      void questionText.offsetWidth;
+      questionText.classList.add("fade-box");
+      optionsBox.classList.add("fade-box");
+
+      questionText.textContent = q.question;
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span>${opt.label}</span><span>←</span>`;
+        btn.addEventListener("click", () => {
+          pickedAnswers.push(opt.tag);
+          currentIndex++;
+          if (currentIndex < QUESTIONS.length) {
+            renderQuestion();
+          } else {
+            showMessagePage();
+          }
+        });
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function showMessagePage() {
+      quizSection.classList.add("hidden");
+      messageSection.classList.remove("hidden");
+      letterText.textContent = FINAL_MESSAGE;
+      answersSummary.innerHTML = pickedAnswers
+        .map((tag) => `<span class="chip">✦ ${tag}</span>`)
+        .join("");
+      copiedNote.textContent = "";
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(FINAL_MESSAGE);
+        copiedNote.textContent = "تم نسخ الرسالة ✨";
+      } catch {
+        copiedNote.textContent = "انسخيها مباشرة من الصندوق بالأعلى";
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      pickedAnswers.length = 0;
+      messageSection.classList.add("hidden");
+      quizSection.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    // قلوب خلفية خفيفة
+    const heartsBg = document.getElementById("heartsBg");
+    const symbols = ["♥", "♡", "✦"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("span");
+      el.className = "heart";
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.fontSize = `${14 + Math.random() * 18}px`;
+      el.style.animationDuration = `${8 + Math.random() * 9}s`;
+      el.style.animationDelay = `${Math.random() * 8}s`;
+      heartsBg.appendChild(el);
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
